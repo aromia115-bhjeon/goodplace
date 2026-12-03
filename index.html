@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goodplace — 떠나고 싶은 그곳, 나만의 여행 블로그</title>
+  <meta name="description" content="여행지를 입력하면 웹 검색으로 대중적인 인기 명소 5곳과 사진을 찾아 한 편의 여행 블로그로 만들어 드립니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHome">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">Goodplace</span>
+        <span class="brand-tag">Travel Journal</span>
+      </a>
+      <nav class="header-nav">
+        <button type="button" class="btn-ghost hidden" id="backToLandingBtn">
+          ← 다른 여행지 검색
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 랜딩 히어로 섹션 -->
+    <section class="landing-hero" id="landingSection">
+      <div class="container hero-container">
+        <p class="hero-eyebrow">CURATED BY LIVE WEB SEARCH</p>
+        <h1 class="hero-title">
+          어디로 떠나고 싶으신가요?<br />
+          <span>다섯 곳의 발자취</span>를 블로그로 담아드려요.
+        </h1>
+        <p class="hero-subtitle">
+          궁금한 여행지를 입력하면 웹에서 가장 사랑받는 명소 5곳과 실제 풍경 사진을 찾아,<br class="desktop-only" />
+          마치 방금 여행을 다녀온 듯한 생생한 여행기로 엮어냅니다.
+        </p>
+
+        <!-- 여행지 입력 검색창 -->
+        <form class="search-box" id="searchForm" autocomplete="off">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="text"
+              id="destinationInput"
+              name="destination"
+              placeholder="여행 장소를 입력하세요 (예: 제주도, 교토, 파리, 강릉, 방콕)"
+              aria-label="여행 장소 입력"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary" id="searchSubmitBtn">
+            여행 블로그 만들기
+          </button>
+        </form>
+
+        <!-- 인기 여행지 빠른 추천 칩 -->
+        <div class="quick-picks" aria-label="인기 여행지 추천">
+          <span class="quick-label">인기 여행지:</span>
+          <div class="quick-chips" id="quickChips"></div>
+        </div>
+
+        <!-- 검색 진행 상태 표시 -->
+        <div class="search-status hidden" id="searchStatus" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <div class="status-text">
+            <strong id="statusTitle">여행지를 탐색하고 있습니다...</strong>
+            <span id="statusDetail">웹에서 가볼만한 곳과 사진을 찾는 중입니다.</span>
+          </div>
+        </div>
+
+        <!-- 에러/안내 메시지 -->
+        <div class="search-error hidden" id="searchError" role="alert"></div>
+      </div>
+
+      <!-- 랜딩 하단 추천 미리보기 카드 (국내 TOP 10 / 국외 TOP 10) -->
+      <div class="container featured-preview" id="featuredPreview">
+        <div class="section-heading">
+          <h2>대한민국 여행자 인기 여행지 TOP 10</h2>
+          <p>국내와 국외로 구분한 한국인 인기 여행지 상위 10곳입니다. 클릭하면 바로 웹 검색으로 여행 블로그를 만들어 드립니다.</p>
+        </div>
+
+        <section class="top10-group" aria-labelledby="domesticHeading">
+          <div class="top10-header">
+            <h3 id="domesticHeading">국내 인기 여행지 TOP 10</h3>
+            <a class="source-pill" id="domesticSourceLink" href="https://datalab.visitkorea.or.kr/" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="preview-grid" id="domesticGrid"></div>
+        </section>
+
+        <section class="top10-group" aria-labelledby="internationalHeading">
+          <div class="top10-header">
+            <h3 id="internationalHeading">국외 인기 여행지 TOP 10</h3>
+            <a class="source-pill" id="internationalSourceLink" href="https://kto.visitkorea.or.kr/" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="preview-grid" id="internationalGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 생성된 여행 블로그 섹션 -->
+    <article class="blog-article hidden" id="blogSection" aria-live="polite">
+      <!-- JavaScript(blogRenderer.js)가 동적으로 채움 -->
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">✦ Goodplace Travel Blog</p>
+      <p class="footer-note">
+        실시간 웹 검색(Wikipedia · Wikimedia Commons · OpenStreetMap)으로 대중적인 명소 5곳과 사진을 큐레이션합니다.
+      </p>
+    </div>
+  </footer>
+
+  <!-- 순수 Vanilla JS 모듈 -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
